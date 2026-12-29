@@ -1,0 +1,5 @@
+# Browser test tool leftovers
+.playwright-mcp/
+
+# Backup copies made when a plan is saved
+data/plans/*.bak

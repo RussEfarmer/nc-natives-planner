@@ -1,0 +1,75 @@
+/* Layout only. Controls keep the browser's own look. */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Top bar on the first row, the ground on the rest of the window. */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  /* minmax(0, ...) stops a long line of text from making the page wider than the window. */
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.top-bar {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-bottom: 1px solid #888;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.server-status.failed {
+  color: #a00000;
+  font-weight: bold;
+}
+
+/* The canvas on the first row, one status line under it. */
+.ground {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.stage-holder {
+  min-height: 0;
+  overflow: hidden;
+  background: #cfcfcf;
+}
+
+.stage-holder:focus-visible {
+  outline: 2px solid #0050c8;
+  outline-offset: -2px;
+}
+
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 4px 10px;
+  border-top: 1px solid #888;
+}
+
+/* Fixed widths, so the line does not shift as the numbers change. */
+.readout {
+  display: inline-block;
+  width: 210px;
+  font-variant-numeric: tabular-nums;
+}
